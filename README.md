@@ -21,6 +21,12 @@ pip install Pillow
 python3 build.py
 ```
 
+## Local testing
+```sh
+cd smartorgan-web
+python3 -m http.server 8000
+```
+
 This regenerates all `.html` / `.htm` files in the project root and automatically generates thumbnail images (`-thumb.jpg`) for every gallery image that references one.
 
 ## File structure
