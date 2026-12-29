@@ -163,6 +163,8 @@ def generate_json_ld(page_id, lang, title, description, canonical_url, base_url,
         "en": "Mlnarik Organ / Smartorgan",
         "de": "Mlnarik Organ / Smartorgan",
         "nl": "Mlnarik Organ / Smartorgan",
+        "it": "Mlnarik Organ / Smartorgan",
+        "pl": "Mlnarik Organ / Smartorgan",
     }
     org_name = org_names.get(lang, "Smartorgan")
 
@@ -171,24 +173,25 @@ def generate_json_ld(page_id, lang, title, description, canonical_url, base_url,
         "en": "Home",
         "de": "Startseite",
         "nl": "Home",
+        "it": "Home",
+        "pl": "Strona główna",
     }
     breadcrumb_items = [
         {"@type": "ListItem", "position": 1, "name": breadcrumb_home.get(lang, "Home"), "item": home_url}
     ]
 
     page_names = {
-        "index":     ("Domů", "Home", "Startseite", "Home"),
-        "keyboards": ("Klaviatury", "Keyboards", "Keyboards", "Keyboards"),
-        "midi":      ("MIDI moduly", "MIDI Modules", "MIDI-Module", "MIDI-modules"),
-        "organ":     ("Varhany", "Organs", "Orgeln", "Orgels"),
-        "cecilia":   ("Cecilia", "Cecilia", "Cecilia", "Cecilia"),
-        "tabula-magna": ("Tabula Magna", "Tabula Magna", "Tabula Magna", "Tabula Magna"),
-        "services":  ("Služby", "Services", "Dienstleistungen", "Diensten"),
-        "about":     ("O mně", "About", "Über mich", "Over mij"),
-        "contact":   ("Kontakt", "Contact", "Kontakt", "Contact"),
+        "index":     ("Domů", "Home", "Startseite", "Home", "Home", "Strona główna"),
+        "keyboards": ("Klaviatury", "Keyboards", "Keyboards", "Keyboards", "Tastiere", "Klawiatury"),
+        "midi":      ("MIDI moduly", "MIDI Modules", "MIDI-Module", "MIDI-modules", "Moduli MIDI", "Moduły MIDI"),
+        "organ":     ("Varhany", "Organs", "Orgeln", "Orgels", "Organi", "Organy"),
+        "tabula-magna": ("Tabula Magna", "Tabula Magna", "Tabula Magna", "Tabula Magna", "Tabula Magna", "Tabula Magna"),
+        "services":  ("Služby", "Services", "Dienstleistungen", "Diensten", "Servizi", "Usługi"),
+        "about":     ("O mně", "About", "Über mich", "Over mij", "Chi sono", "O mnie"),
+        "contact":   ("Kontakt", "Contact", "Kontakt", "Contact", "Contatti", "Kontakt"),
     }
 
-    lang_idx = {"cs": 0, "en": 1, "de": 2, "nl": 3}
+    lang_idx = {"cs": 0, "en": 1, "de": 2, "nl": 3, "it": 4, "pl": 5}
     idx = lang_idx.get(lang, 1)
     if page_id in page_names and page_id != "index":
         breadcrumb_items.append({
@@ -208,7 +211,7 @@ def generate_json_ld(page_id, lang, title, description, canonical_url, base_url,
             "contactPoint": {
                 "@type": "ContactPoint",
                 "contactType": "customer service",
-                "availableLanguage": ["Czech", "English", "German", "Dutch"]
+                "availableLanguage": ["Czech", "English", "German", "Dutch", "Italian", "Polish"]
             }
         },
         {
@@ -231,28 +234,34 @@ def generate_json_ld(page_id, lang, title, description, canonical_url, base_url,
     # Add Product schema for product pages
     product_names = {
         "keyboards": {
-            "cs": "Kinetická varhanní klaviatura",
-            "en": "Kinetic Organ Keyboard",
-            "de": "Kinetisches Orgelkeyboard",
-            "nl": "Kinetisch orgelkeyboard",
+            "cs": "Varhanní klaviatury — kinetický a klasický model",
+            "en": "Organ Keyboards — Kinetic and Classic models",
+            "de": "Orgelkeyboards — Kinetic- und Classic-Modell",
+            "nl": "Orgelkeyboards — Kinetic- en Classic-model",
+            "it": "Tastiere per organo — modelli Kinetic e Classic",
+            "pl": "Klawiatury organowe — modele Kinetic i Classic",
         },
         "midi": {
             "cs": "MIDI moduly pro digitální varhany",
             "en": "MIDI Modules for Digital Organs",
             "de": "MIDI-Module für digitale Orgeln",
             "nl": "MIDI-modules voor digitale orgels",
+            "it": "Moduli MIDI per organi digitali",
+            "pl": "Moduły MIDI do organów cyfrowych",
         },
         "tabula-magna": {
             "cs": "Tabula Magna — MIDI jednotka rejstříkových tabů pro Hauptwerk",
             "en": "Tabula Magna — MIDI Stop-Tab Unit for Hauptwerk",
             "de": "Tabula Magna — MIDI-Registertab-Einheit für Hauptwerk",
             "nl": "Tabula Magna — MIDI-registertab-eenheid voor Hauptwerk",
+            "it": "Tabula Magna — unità MIDI per placchette di registro per Hauptwerk",
+            "pl": "Tabula Magna — jednostka MIDI do płytek rejestrowych dla Hauptwerk",
         },
     }
 
     # Product images
     product_images = {
-        "keyboards": "https://smartorgan.cz/img/keyboard-view1.jpg",
+        "keyboards": "https://smartorgan.cz/img/kinetic-keyboard/keyboard-view1.jpg",
         "midi": "https://smartorgan.cz/img/MIDI-module.jpg",
         "tabula-magna": "https://smartorgan.cz/img/tabula-magna-main.jpg",
     }
@@ -260,16 +269,20 @@ def generate_json_ld(page_id, lang, title, description, canonical_url, base_url,
     # Price data for product pages
     product_prices = {
         "keyboards": {
-            "cs": {"price": 44000, "currency": "CZK"},
-            "en": {"price": 1820, "currency": "EUR"},
-            "de": {"price": 1820, "currency": "EUR"},
-            "nl": {"price": 1820, "currency": "EUR"},
+            "cs": {"low_price": 31000, "high_price": 44000, "currency": "CZK", "count": 2},
+            "en": {"low_price": 1300, "high_price": 1820, "currency": "EUR", "count": 2},
+            "de": {"low_price": 1300, "high_price": 1820, "currency": "EUR", "count": 2},
+            "nl": {"low_price": 1300, "high_price": 1820, "currency": "EUR", "count": 2},
+            "it": {"low_price": 1300, "high_price": 1820, "currency": "EUR", "count": 2},
+            "pl": {"low_price": 1300, "high_price": 1820, "currency": "EUR", "count": 2},
         },
         "midi": {
             "cs": {"low_price": 1700, "high_price": 2300, "currency": "CZK", "count": 5},
             "en": {"low_price": 70, "high_price": 95, "currency": "EUR", "count": 5},
             "de": {"low_price": 70, "high_price": 95, "currency": "EUR", "count": 5},
             "nl": {"low_price": 70, "high_price": 95, "currency": "EUR", "count": 5},
+            "it": {"low_price": 70, "high_price": 95, "currency": "EUR", "count": 5},
+            "pl": {"low_price": 70, "high_price": 95, "currency": "EUR", "count": 5},
         },
     }
 
@@ -286,9 +299,11 @@ def generate_json_ld(page_id, lang, title, description, canonical_url, base_url,
         price_info = product_prices.get(page_id, {}).get(lang, {})
         if page_id == "keyboards":
             product_entry["offers"] = {
-                "@type": "Offer",
-                "price": price_info["price"],
+                "@type": "AggregateOffer",
+                "lowPrice": price_info["low_price"],
+                "highPrice": price_info["high_price"],
                 "priceCurrency": price_info["currency"],
+                "offerCount": price_info["count"],
                 "availability": "https://schema.org/InStock",
                 "url": canonical_url,
             }
@@ -318,18 +333,12 @@ PAGES = [
      "Výroba digitálních varhan, MIDI modulů, MIDI desek a unikátních kinetických klaviatur s Druckpunktem. Pedálnice, hrací stoly, cvičné varhany pro Hauptwerk a GrandOrgue. MIDI elektronika pro profesionály i MIDI DIY."),
 
     ("cs/keyboards.html", "cs",
-     "Varhanní klaviatury s kinetickým projevem | MIDI klaviatury pro Hauptwerk",
+     "Varhanní klaviatury — kinetický a klasický model | MIDI klaviatury pro Hauptwerk",
      "Varhanní klaviatury",
      "keyboards",
-     "varhanní klaviatura, kinetická klaviatura, Druckpunkt, MIDI klaviatura, varhanní manuál, hall senzory, hauptwerk klaviatura, MIDI elektronika, MIDI DIY",
-     "Mechanické varhanní klaviatury s nastavitelným Druckpunktem a kinetickým projevem. 61 kláves, dřevěné klávesy, hliníkový rám, MIDI elektronika, MIDI výstup. Ideální pro Hauptwerk a digitální varhany."),
+     "varhanní klaviatura, kinetická klaviatura, klasická varhanní klaviatura, pérová klaviatura, kompasové pružiny, Druckpunkt, MIDI klaviatura, varhanní manuál, hall senzory, hauptwerk klaviatura, MIDI elektronika, MIDI DIY",
+     "Dva modely mechanických varhanních MIDI klaviatur: kinetický se setrvačnými raménky a klasický s tradičními kompasovými pružinami. 61 dřevěných kláves, nastavitelný Druckpunkt, Hallovy senzory, MIDI elektronika. Pro Hauptwerk a digitální varhany."),
 
-    ("cs/cecilia.html", "cs",
-     "Cecilia — zvukový systém pro digitální varhany | MIDI expandér",
-     "Zvukový systém Cecilia",
-     "cecilia",
-     "cecilia, MIDI, expandér, varhanní modul, zvukový modul, digitální varhany",
-     "Cecilia — výkonný zvukový systém a MIDI expandér pro stavbu digitálních varhan. Ideální doplněk k Hauptwerk a GrandOrgue."),
 
     ("cs/tabula-magna.html", "cs",
      "Tabula Magna — MIDI jednotka rejstříkových tabů pro Hauptwerk | 40 rejstříkových tabů s LCD",
@@ -382,18 +391,12 @@ PAGES = [
      "Digital organs, organ keyboards with kinetic touch, and MIDI modules and MIDI electronics for Hauptwerk. Custom consoles, pedalboards, and practice organs for organ builders and MIDI DIY enthusiasts."),
 
     ("en/keyboards.html", "en",
-     "Organ MIDI Keyboards with Kinetic Touch & Druckpunkt | Hauptwerk Console Keyboards",
+     "Organ MIDI Keyboards — Kinetic & Classic Models | Hauptwerk Console Keyboards",
      "Organ Keyboards",
      "keyboards",
-     "organ MIDI keyboard, kinetic keyboard Druckpunkt, organ keyboard touch, Hauptwerk keyboard, MIDI keyboard weighted, mechanical organ keyboard, organ console keyboard, organ manual MIDI, MIDI electronics, MIDI DIY",
-     "Custom mechanical organ MIDI keyboards with authentic Druckpunkt touch and kinetic inertial response. 61 wooden keys, hall sensors, MIDI electronics, MIDI output. Perfect for Hauptwerk consoles, digital organs, and organ keyboard players seeking professional feel."),
+     "organ MIDI keyboard, kinetic keyboard Druckpunkt, classic organ keyboard, compass spring keyboard, organ keyboard touch, Hauptwerk keyboard, MIDI keyboard weighted, mechanical organ keyboard, organ console keyboard, organ manual MIDI, MIDI electronics, MIDI DIY",
+     "Two mechanical organ MIDI keyboard models: Kinetic with weighted inertial lever arms, and Classic with traditional compass springs. 61 wooden keys, adjustable Druckpunkt, Hall sensors, MIDI electronics. For Hauptwerk consoles and digital organs."),
 
-    ("en/cecilia.html", "en",
-     "Cecilia — Sound System for Digital Organs | MIDI Expander & Organ Module",
-     "Organ sound system Cecilia",
-     "cecilia",
-     "cecilia, MIDI, expander, organ module, organ unit, sound engine, digital organ sound",
-     "Cecilia — a powerful sound system and MIDI expander for building digital organs. A perfect companion for Hauptwerk and GrandOrgue setups."),
 
     ("en/tabula-magna.html", "en",
      "Tabula Magna — MIDI Stop-Tab Unit for Hauptwerk | 40 Labelled Stop Tabs",
@@ -446,18 +449,12 @@ PAGES = [
      "Digitale Orgeln, Orgelkeyboards mit kinetischer Ansprache und MIDI-Module und MIDI-Elektronik für Hauptwerk. Kundenspezifische Spieltische, Pedalboards und Übungsorgeln für Orgelbauer und MIDI-DIY-Enthusiasten."),
 
     ("de/keyboards.html", "de",
-     "Orgelkeyboards mit kinetischer Ansprache | MIDI-Keyboards für Hauptwerk & digitale Orgeln",
+     "Orgel-MIDI-Keyboards — Kinetic & Classic Modelle | Hauptwerk-Spieltisch-Keyboards",
      "Orgelkeyboards",
      "keyboards",
-     "Orgelkeyboard, kinetisches Keyboard, Druckpunkt, MIDI-Keyboard, Orgelmanual, Hall-Sensoren, Hauptwerk-Keyboard, digitales Orgelkeyboard, MIDI-Elektronik, MIDI DIY",
-     "Mechanische Orgelkeyboards mit einstellbarem Druckpunkt und kinetischem Gefühl. 61 Tasten, Holztasten, Aluminiumrahmen, MIDI-Elektronik, MIDI-Ausgang. Perfekt für Hauptwerk und digitale Orgelspieltische."),
+     "Orgelkeyboard, kinetisches Keyboard, klassisches Orgelkeyboard, Kompassfeder-Keyboard, Druckpunkt, MIDI-Keyboard, Orgelmanual, Hall-Sensoren, Hauptwerk-Keyboard, digitales Orgelkeyboard, MIDI-Elektronik, MIDI DIY",
+     "Zwei mechanische Orgel-MIDI-Keyboards: Kinetic mit gewichteten Trägheitshebeln und Classic mit traditionellen Kompassfedern. 61 Holztasten, einstellbarer Druckpunkt, Hall-Sensoren, MIDI-Elektronik. Für Hauptwerk und digitale Orgeln."),
 
-    ("de/cecilia.html", "de",
-     "Cecilia — Klangsystem für digitale Orgeln | MIDI-Expander & Orgelmodul",
-     "Orgelklangsystem Cecilia",
-     "cecilia",
-     "Cecilia, MIDI, Expander, Orgelmodul, Orgeleinheit, Klangengine, digitaler Orgelklang",
-     "Cecilia — ein leistungsstarkes Klangsystem und MIDI-Expander für den Bau digitaler Orgeln. Ein perfekter Begleiter für Hauptwerk- und GrandOrgue-Setups."),
 
     ("de/tabula-magna.html", "de",
      "Tabula Magna — MIDI-Registertab-Einheit für Hauptwerk | 40 beschriftete Registertabs",
@@ -510,18 +507,12 @@ PAGES = [
      "Digitale orgels, orgelkeyboards met kinetische aanslag en MIDI-modules en MIDI-elektronica voor Hauptwerk. Op maat gemaakte speeltafels, pedaalborden en oefenorgels voor orgelbouwers en MIDI-DIY-liefhebbers."),
 
     ("nl/keyboards.html", "nl",
-     "Orgelkeyboards met kinetische aanslag | MIDI-keyboards voor Hauptwerk & digitale orgels",
+     "Orgel-MIDI-keyboards — Kinetic & Classic modellen | Hauptwerk-speeltafel-keyboards",
      "Orgelkeyboards",
      "keyboards",
-     "orgelkeyboard, kinetisch keyboard, Druckpunkt, MIDI-keyboard, orgelmanuaal, Hall-sensoren, Hauptwerk-keyboard, digitaal orgelkeyboard, MIDI-elektronica, MIDI DIY",
-     "Mechanische orgelkeyboards met instelbare Druckpunkt en kinetisch gevoel. 61 toetsen, houten toetsen, aluminium frame, MIDI-elektronica, MIDI-uitgang. Perfect voor Hauptwerk en digitale orgelspeeltafels."),
+     "orgelkeyboard, kinetisch keyboard, klassiek orgelkeyboard, kompasveer-keyboard, Druckpunkt, MIDI-keyboard, orgelmanuaal, Hall-sensoren, Hauptwerk-keyboard, digitaal orgelkeyboard, MIDI-elektronica, MIDI DIY",
+     "Twee mechanische orgel-MIDI-keyboards: Kinetic met verzwaarde traagheidshefbomen en Classic met traditionele kompasveren. 61 houten toetsen, instelbare Druckpunkt, Hall-sensoren, MIDI-elektronica. Voor Hauptwerk en digitale orgels."),
 
-    ("nl/cecilia.html", "nl",
-     "Cecilia — Geluidssysteem voor digitale orgels | MIDI-expander & orgelmodule",
-     "Orgelgeluidssysteem Cecilia",
-     "cecilia",
-     "Cecilia, MIDI, expander, orgelmodule, orgeleenheid, geluidsengine, digitale orgelgeluid",
-     "Cecilia — een krachtig geluidssysteem en MIDI-expander voor het bouwen van digitale orgels. Een perfecte aanvulling voor Hauptwerk- en GrandOrgue-opstellingen."),
 
     ("nl/tabula-magna.html", "nl",
      "Tabula Magna — MIDI-registertab-eenheid voor Hauptwerk | 40 gelabelde registertabs",
@@ -564,6 +555,122 @@ PAGES = [
      "about",
      "orgelbouw, MIDI, MIDI-boards, MIDI DIY, Cecilia, Smartorgan, Jakub Mlnarik, digitale orgel, Hauptwerk",
      "Het verhaal achter Smartorgan — van orgelbouwer tot MIDI-module-ontwikkelaar, MIDI-board-ontwerper en ontwerper van kinetische keyboards voor digitale orgels, MIDI DIY en Hauptwerk."),
+
+    # ── Italian pages ──
+    ("it/index.html", "it",
+     "Smartorgan | Organi digitali, tastiere per organo e moduli MIDI per Hauptwerk",
+     "Home",
+     "index",
+     "organo digitale, MIDI, elettronica MIDI, schede MIDI, MIDI fai-da-te, pedaletti, consolle, Hauptwerk, tastiera per organo, moduli MIDI, GrandOrgue",
+     "Organi digitali, tastiere per organo con tocco cinetico e moduli MIDI ed elettronica MIDI per Hauptwerk. Consolle su misura, pedaletti e organi da studio per costruttori di organi e appassionati di MIDI fai-da-te."),
+
+    ("it/keyboards.html", "it",
+     "Tastiere MIDI per organo — modelli Kinetic e Classic | Tastiere per consolle Hauptwerk",
+     "Tastiere per organo",
+     "keyboards",
+     "tastiera MIDI per organo, tastiera cinetica Druckpunkt, tastiera organo classica, tastiera a molle a compasso, tocco tastiera organo, tastiera Hauptwerk, tastiera MIDI pesata, tastiera organo meccanica, tastiera consolle organo, manuale organo MIDI, elettronica MIDI, MIDI fai-da-te",
+     "Due modelli di tastiere MIDI per organo meccaniche: Kinetic con bracci inerziali zavorrati e Classic con tradizionali molle a compasso. 61 tasti in legno, Druckpunkt regolabile, sensori Hall, elettronica MIDI. Per Hauptwerk e organi digitali."),
+
+
+    ("it/tabula-magna.html", "it",
+     "Tabula Magna — unità MIDI per placchette di registro per Hauptwerk | 40 placchette etichettate",
+     "Tabula Magna",
+     "tabula-magna",
+     "tabula magna, unità MIDI placchette di registro, placchette di registro, hardware Hauptwerk, controller organo da tavolo, consolle Hauptwerk, controller registri organo, placchette a bilanciere illuminate, hardware organo a canne virtuale, controller MIDI Hauptwerk",
+     "Tabula Magna — unità autonoma di placchette di registro MIDI e controller per organo da tavolo per Hauptwerk. 40 placchette di registro fisiche con etichette LCD a colori che seguono il set di campioni caricato. Un solo cavo USB, nessun driver, configurata da Hauptwerk stesso."),
+
+    ("it/organ.html", "it",
+     "Organi digitali e consolle MIDI per Hauptwerk | Costruzione di organi su misura",
+     "Organi — parti e strumenti completi",
+     "organ",
+     "organo digitale, MIDI, elettronica MIDI, schede MIDI, pedaletti, consolle, Hauptwerk, GrandOrgue, consolle organo, organo su misura",
+     "Organi digitali, consolle MIDI e pedaletti su misura per Hauptwerk. Strumenti completi e singoli componenti, compresa elettronica MIDI personalizzata. Tecnologia di campionamento per un autentico suono di organo a canne."),
+
+    ("it/services.html", "it",
+     "Servizi | Riparazione, manutenzione e consulenza per organi digitali",
+     "Servizi",
+     "services",
+     "riparazione organo, manutenzione organo, servizio organo digitale, consulenza Hauptwerk, servizio consolle MIDI, elettronica MIDI, schede MIDI",
+     "Riparazione, accordatura, manutenzione e consulenza per progetti di organi digitali. Specializzati in consolle Hauptwerk, elettronica MIDI, schede MIDI e installazione di tastiere per organo."),
+
+    ("it/contact.html", "it",
+     "Contatti | Mlnarik Organ — organi digitali, tastiere e moduli MIDI",
+     "Contatti",
+     "contact",
+     "organo digitale, MIDI, pedaletti, consolle, Hauptwerk, contatti, costruttore di organi",
+     "Contattateci per organi digitali su misura, tastiere per organo, moduli MIDI o progetti di consolle Hauptwerk. Offriamo supporto materiale e tecnico."),
+
+    ("it/midi-modules.html", "it",
+     "Moduli MIDI per organi digitali | Hall-Scanner64, Matrix-Scanner64 e altri",
+     "Moduli MIDI",
+     "midi",
+     "moduli MIDI organo, elettronica MIDI, schede MIDI, MIDI fai-da-te, scanner MIDI, Hall-Scanner64, Input-Module16, Matrix-Scanner64, Output-Module16, tastiera MIDI organo, Hauptwerk MIDI, consolle organo MIDI, controller tastiera organo",
+     "Moduli MIDI ed elettronica MIDI professionali per consolle di organi digitali, tastiere e progetti fai-da-te. Hall-Scanner64, Matrix-Scanner64, moduli Input/Output. Schede MIDI con USB-MIDI, MIDI analogico, configurazione Wi-Fi. Essenziali per la costruzione di consolle organo personalizzate e MIDI fai-da-te."),
+
+    ("it/about.html", "it",
+     "Chi sono | Jakub Mlnarik — organi digitali, tecnologia MIDI e costruzione di organi",
+     "Chi sono — la mia storia",
+     "about",
+     "costruzione di organi, MIDI, schede MIDI, MIDI fai-da-te, Cecilia, Smartorgan, Jakub Mlnarik, organo digitale, Hauptwerk",
+     "La storia dietro Smartorgan — da costruttore di organi a sviluppatore di moduli MIDI, progettista di schede MIDI e creatore di tastiere cinetiche per organi digitali, MIDI fai-da-te e Hauptwerk."),
+
+    # ── Polish pages ──
+    ("pl/index.html", "pl",
+     "Smartorgan | Organy cyfrowe, klawiatury organowe i moduły MIDI dla Hauptwerk",
+     "Strona główna",
+     "index",
+     "organy cyfrowe, MIDI, elektronika MIDI, płytki MIDI, MIDI DIY, pedały, konsole, Hauptwerk, klawiatura organowa, moduły MIDI, GrandOrgue",
+     "Organy cyfrowe, klawiatury organowe z kinetycznym sposobem gry oraz moduły MIDI i elektronika MIDI dla Hauptwerk. Konsole na zamówienie, pedały i organy do ćwiczeń dla budowniczych organów i pasjonatów MIDI DIY."),
+
+    ("pl/keyboards.html", "pl",
+     "Klawiatury MIDI organowe — modele Kinetic i Classic | Klawiatury do konsoli Hauptwerk",
+     "Klawiatury organowe",
+     "keyboards",
+     "klawiatura MIDI organowa, klawiatura kinetyczna Druckpunkt, klasyczna klawiatura organowa, klawiatura sprężynowa, sposób gry klawiatury organowej, klawiatura Hauptwerk, klawiatura MIDI ważona, mechaniczna klawiatura organowa, klawiatura konsoli organowej, manuał organowy MIDI, elektronika MIDI, MIDI DIY",
+     "Dwa modele mechanicznych klawiatur MIDI do organów: Kinetic z obciążonymi dźwigniami inercyjnymi i Classic z tradycyjnymi sprężynami kompasowymi. 61 drewnianych klawiszy, regulowany Druckpunkt, czujniki Halla, elektronika MIDI. Do Hauptwerk i organów cyfrowych."),
+
+
+    ("pl/tabula-magna.html", "pl",
+     "Tabula Magna — jednostka MIDI do płytek rejestrowych dla Hauptwerk | 40 oznaczonych płytek",
+     "Tabula Magna",
+     "tabula-magna",
+     "tabula magna, jednostka MIDI płytek rejestrowych, płytki rejestrowe, hardware Hauptwerk, kontroler organowy na biurko, konsola Hauptwerk, kontroler rejestrów organowych, podświetlane płytki rejestrowe, hardware wirtualnych organów piszczałkowych, kontroler MIDI Hauptwerk",
+     "Tabula Magna — samodzielna jednostka MIDI płytek rejestrowych i kontroler organowy na biurko dla Hauptwerk. 40 fizycznych płytek rejestrowych z kolorowymi etykietami LCD, które podążają za załadowanym zestawem sampli. Jeden kabel USB, bez sterownika, konfiguracja bezpośrednio z Hauptwerk."),
+
+    ("pl/organ.html", "pl",
+     "Organy cyfrowe i konsole MIDI dla Hauptwerk | Budowa organów na zamówienie",
+     "Organy — części i kompletne instrumenty",
+     "organ",
+     "organy cyfrowe, MIDI, elektronika MIDI, płytki MIDI, pedały, konsole, Hauptwerk, GrandOrgue, konsola organowa, organy na zamówienie",
+     "Organy cyfrowe, konsole MIDI i pedały na zamówienie dla Hauptwerk. Kompletne instrumenty i pojedyncze komponenty, w tym własna elektronika MIDI. Technologia samplingowa dla autentycznego dźwięku organów piszczałkowych."),
+
+    ("pl/services.html", "pl",
+     "Usługi | Naprawa, konserwacja i doradztwo dla organów cyfrowych",
+     "Usługi",
+     "services",
+     "naprawa organów, konserwacja organów, serwis organów cyfrowych, doradztwo Hauptwerk, serwis konsoli MIDI, elektronika MIDI, płytki MIDI",
+     "Naprawa, strojenie, konserwacja i doradztwo dla projektów organów cyfrowych. Specjalizacja w konsolach Hauptwerk, elektronice MIDI, płytkach MIDI i montażu klawiatur organowych."),
+
+    ("pl/contact.html", "pl",
+     "Kontakt | Mlnarik Organ — organy cyfrowe, klawiatury i moduły MIDI",
+     "Kontakt",
+     "contact",
+     "organy cyfrowe, MIDI, pedały, konsole, Hauptwerk, kontakt, budowniczy organów",
+     "Skontaktuj się z nami w sprawie organów cyfrowych na zamówienie, klawiatur organowych, modułów MIDI lub projektów konsoli Hauptwerk. Zapewniamy wsparcie materialne i techniczne."),
+
+    ("pl/midi-modules.html", "pl",
+     "Moduły MIDI do organów cyfrowych | Hall-Scanner64, Matrix-Scanner64 i inne",
+     "Moduły MIDI",
+     "midi",
+     "moduły MIDI organy, elektronika MIDI, płytki MIDI, MIDI DIY, skaner MIDI, Hall-Scanner64, Input-Module16, Matrix-Scanner64, Output-Module16, klawiatura MIDI organowa, Hauptwerk MIDI, konsola organowa MIDI, kontroler klawiatury organowej",
+     "Profesjonalne moduły MIDI i elektronika MIDI do konsoli organów cyfrowych, klawiatur i projektów DIY. Hall-Scanner64, Matrix-Scanner64, moduły Input/Output. Płytki MIDI z USB-MIDI, MIDI analogowym, konfiguracją Wi-Fi. Niezbędne do budowy własnych konsoli organowych i MIDI DIY."),
+
+    ("pl/about.html", "pl",
+     "O mnie | Jakub Mlnarik — organy cyfrowe, technologia MIDI i budowa organów",
+     "O mnie — moja historia",
+     "about",
+     "budowa organów, MIDI, płytki MIDI, MIDI DIY, Cecilia, Smartorgan, Jakub Mlnarik, organy cyfrowe, Hauptwerk",
+     "Historia stojąca za Smartorgan — od budowniczego organów do twórcy modułów MIDI, projektanta płytek MIDI i twórcy kinetycznych klawiatur do organów cyfrowych, MIDI DIY i Hauptwerk."),
 ]
 
 
@@ -592,9 +699,21 @@ LANG_CONFIG = {
         "logo_alt": "Smartorgan — digitale orgels, orgelkeyboards en MIDI-modules",
         "og_locale": "nl_NL",
     },
+    "it": {
+        "html_lang": "it",
+        "site_name": "Smartorgan / Mlnarik Organ",
+        "logo_alt": "Smartorgan — organi digitali, tastiere per organo e moduli MIDI",
+        "og_locale": "it_IT",
+    },
+    "pl": {
+        "html_lang": "pl",
+        "site_name": "Smartorgan / Mlnarik Organ",
+        "logo_alt": "Smartorgan — organy cyfrowe, klawiatury organowe i moduły MIDI",
+        "og_locale": "pl_PL",
+    },
 }
 
-LANGS = ["cs", "en", "de", "nl"]
+LANGS = ["cs", "en", "de", "nl", "it", "pl"]
 
 PAGE_LABELS = {
     "cs": {
@@ -603,7 +722,6 @@ PAGE_LABELS = {
         "keyboards": "Klaviatury",
         "organ": "Varhany",
         "services": "Služby",
-        "cecilia": "Cecilia",
         "tabula-magna": "Tabula Magna",
         "about": "O mně",
         "contact": "Kontakt",
@@ -614,7 +732,6 @@ PAGE_LABELS = {
         "keyboards": "Keyboards",
         "organ": "Organs",
         "services": "Services",
-        "cecilia": "Cecilia",
         "tabula-magna": "Tabula Magna",
         "about": "About",
         "contact": "Contact",
@@ -625,7 +742,6 @@ PAGE_LABELS = {
         "keyboards": "Keyboards",
         "organ": "Orgeln",
         "services": "Dienstleistungen",
-        "cecilia": "Cecilia",
         "tabula-magna": "Tabula Magna",
         "about": "Über mich",
         "contact": "Kontakt",
@@ -636,10 +752,29 @@ PAGE_LABELS = {
         "keyboards": "Keyboards",
         "organ": "Orgels",
         "services": "Diensten",
-        "cecilia": "Cecilia",
         "tabula-magna": "Tabula Magna",
         "about": "Over mij",
         "contact": "Contact",
+    },
+    "it": {
+        "index": "Home",
+        "midi": "MIDI",
+        "keyboards": "Tastiere",
+        "organ": "Organi",
+        "services": "Servizi",
+        "tabula-magna": "Tabula Magna",
+        "about": "Chi sono",
+        "contact": "Contatti",
+    },
+    "pl": {
+        "index": "Strona główna",
+        "midi": "MIDI",
+        "keyboards": "Klawiatury",
+        "organ": "Organy",
+        "services": "Usługi",
+        "tabula-magna": "Tabula Magna",
+        "about": "O mnie",
+        "contact": "Kontakt",
     },
 }
 
@@ -717,16 +852,19 @@ def render_html(
     en_url,
     de_url,
     nl_url,
+    it_url,
+    pl_url,
     x_default_url,
     cs_link,
     en_link,
     de_link,
     nl_link,
+    it_link,
+    pl_link,
     midi_url,
     keyboards_url,
     organ_url,
     services_url,
-    cecilia_url,
     tabula_url,
     about_url,
     contact_url,
@@ -737,7 +875,6 @@ def render_html(
     active_keyboards,
     active_organ,
     active_services,
-    active_cecilia,
     active_tabula,
     active_about,
     active_contact,
@@ -762,6 +899,8 @@ def render_html(
   <link rel="alternate" hreflang="en" href="{en_url}">
   <link rel="alternate" hreflang="de" href="{de_url}">
   <link rel="alternate" hreflang="nl" href="{nl_url}">
+  <link rel="alternate" hreflang="it" href="{it_url}">
+  <link rel="alternate" hreflang="pl" href="{pl_url}">
   <link rel="alternate" hreflang="x-default" href="{x_default_url}">
 
   <meta property="og:type" content="website">
@@ -790,6 +929,8 @@ def render_html(
       <a href="{en_link}" class="lang-switch" hreflang="en">EN</a>
       <a href="{de_link}" class="lang-switch" hreflang="de">DE</a>
       <a href="{nl_link}" class="lang-switch" hreflang="nl">NL</a>
+      <a href="{it_link}" class="lang-switch" hreflang="it">IT</a>
+      <a href="{pl_link}" class="lang-switch" hreflang="pl">PL</a>
     </div>
     <div class="header-top">
       <div id="logo"><a href="{home_url}"><img src="{logo_src}" alt="{logo_alt}" width="100"></a></div>
@@ -800,7 +941,6 @@ def render_html(
         <a href="{keyboards_url}"{active_keyboards}>{keyboards_label}</a>
         <a href="{organ_url}"{active_organ}>{organ_label}</a>
         <a href="{services_url}"{active_services}>{services_label}</a>
-        <a href="{cecilia_url}"{active_cecilia}>{cecilia_label}</a>
         <a href="{about_url}"{active_about}>{about_label}</a>
         <a href="{contact_url}"{active_contact}>{contact_label}</a>
       </div>
@@ -840,11 +980,15 @@ def render_html(
         en_url=en_url,
         de_url=de_url,
         nl_url=nl_url,
+        it_url=it_url,
+        pl_url=pl_url,
         x_default_url=x_default_url,
         cs_link=cs_link,
         en_link=en_link,
         de_link=de_link,
         nl_link=nl_link,
+        it_link=it_link,
+        pl_link=pl_link,
         og_image=og_image,
         og_locale=cfg["og_locale"],
         site_name=html.escape(cfg["site_name"]),
@@ -861,8 +1005,6 @@ def render_html(
         organ_label=html.escape(labels["organ"]),
         services_url=services_url,
         services_label=html.escape(labels["services"]),
-        cecilia_url=cecilia_url,
-        cecilia_label=html.escape(labels["cecilia"]),
         tabula_url=tabula_url,
         tabula_label=html.escape(labels["tabula-magna"]),
         about_url=about_url,
@@ -874,7 +1016,6 @@ def render_html(
         active_keyboards=active_keyboards,
         active_organ=active_organ,
         active_services=active_services,
-        active_cecilia=active_cecilia,
         active_tabula=active_tabula,
         active_about=active_about,
         active_contact=active_contact,
@@ -884,7 +1025,7 @@ def render_html(
 
 def cleanup_generated_outputs(out_dir):
     """Remove previously generated site files before rebuilding."""
-    for directory in ("cs", "en", "de", "nl"):
+    for directory in ("cs", "en", "de", "nl", "it", "pl"):
         path = os.path.join(out_dir, directory)
         if os.path.isdir(path):
             shutil.rmtree(path)
@@ -907,7 +1048,6 @@ SITEMAP_PRIORITIES = {
     "organ": "0.9",
     "keyboards": "0.8",
     "midi": "0.8",
-    "cecilia": "0.3",
     "tabula-magna": "0.9",
     "services": "0.6",
     "about": "0.5",
@@ -919,7 +1059,6 @@ SITEMAP_FREQUENCIES = {
     "organ": "monthly",
     "keyboards": "monthly",
     "midi": "monthly",
-    "cecilia": "yearly",
     "tabula-magna": "monthly",
     "services": "yearly",
     "about": "yearly",
@@ -960,6 +1099,10 @@ def generate_sitemap(pages, base_url, out_dir):
             de_url = page_public_url(base_url, "de", de_version[0], page_id)
             nl_version = next(item for item in versions if item[1] == "nl")
             nl_url = page_public_url(base_url, "nl", nl_version[0], page_id)
+            it_version = next(item for item in versions if item[1] == "it")
+            it_url = page_public_url(base_url, "it", it_version[0], page_id)
+            pl_version = next(item for item in versions if item[1] == "pl")
+            pl_url = page_public_url(base_url, "pl", pl_version[0], page_id)
 
             lines.append("  <url>\n")
             lines.append(f"    <loc>{url}</loc>\n")
@@ -971,6 +1114,8 @@ def generate_sitemap(pages, base_url, out_dir):
             lines.append(f'    <xhtml:link rel="alternate" hreflang="en" href="{en_url}" />\n')
             lines.append(f'    <xhtml:link rel="alternate" hreflang="de" href="{de_url}" />\n')
             lines.append(f'    <xhtml:link rel="alternate" hreflang="nl" href="{nl_url}" />\n')
+            lines.append(f'    <xhtml:link rel="alternate" hreflang="it" href="{it_url}" />\n')
+            lines.append(f'    <xhtml:link rel="alternate" hreflang="pl" href="{pl_url}" />\n')
             lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{cs_url}" />\n')
             lines.append("  </url>\n")
 
@@ -982,51 +1127,10 @@ def generate_sitemap(pages, base_url, out_dir):
     print(f"✓  Generated {out_path}")
 
 
-# ── Redirect stubs for old URL structure ──────────────────────────────────
-# GitHub Pages does not support server-side redirects, so we generate small
-# HTML stub files at the old URLs that redirect via <meta refresh> (0-second
-# delay). Google treats 0-second meta refresh as equivalent to a 301 redirect.
-
-OLD_URL_MAP = {
-    # (old_filename, lang, page_id) -> new URL path
-    # Czech
-    ("index-cz.html", "cs", "index"): "/",
-    ("keyboards-cz.htm", "cs", "keyboards"): "/cs/keyboards.html",
-    ("midi-modules-cz.htm", "cs", "midi"): "/cs/midi-modules.html",
-    ("organ-cz.htm", "cs", "organ"): "/cs/organ.html",
-    ("services-cz.htm", "cs", "services"): "/cs/services.html",
-    ("cecilia-cz.htm", "cs", "cecilia"): "/cs/cecilia.html",
-    ("about-cz.htm", "cs", "about"): "/cs/about.html",
-    ("contact-cz.htm", "cs", "contact"): "/cs/contact.html",
-    # English — note: index.html at root is now the Czech homepage copy,
-    # so no redirect stub is generated for it (it would overwrite the homepage).
-    # The old English index at /index.html is gone; visitors get the Czech homepage.
-    ("keyboards.htm", "en", "keyboards"): "/en/keyboards.html",
-    ("midi-modules.htm", "en", "midi"): "/en/midi-modules.html",
-    ("organ.htm", "en", "organ"): "/en/organ.html",
-    ("services.htm", "en", "services"): "/en/services.html",
-    ("cecilia.htm", "en", "cecilia"): "/en/cecilia.html",
-    ("about.htm", "en", "about"): "/en/about.html",
-    ("contact.htm", "en", "contact"): "/en/contact.html",
-    # German
-    ("index-de.html", "de", "index"): "/de/",
-    ("keyboards-de.htm", "de", "keyboards"): "/de/keyboards.html",
-    ("midi-modules-de.htm", "de", "midi"): "/de/midi-modules.html",
-    ("organ-de.htm", "de", "organ"): "/de/organ.html",
-    ("services-de.htm", "de", "services"): "/de/services.html",
-    ("cecilia-de.htm", "de", "cecilia"): "/de/cecilia.html",
-    ("about-de.htm", "de", "about"): "/de/about.html",
-    ("contact-de.htm", "de", "contact"): "/de/contact.html",
-    # Dutch
-    ("index-nl.html", "nl", "index"): "/nl/",
-    ("keyboards-nl.htm", "nl", "keyboards"): "/nl/keyboards.html",
-    ("midi-modules-nl.htm", "nl", "midi"): "/nl/midi-modules.html",
-    ("organ-nl.htm", "nl", "organ"): "/nl/organ.html",
-    ("services-nl.htm", "nl", "services"): "/nl/services.html",
-    ("cecilia-nl.htm", "nl", "cecilia"): "/nl/cecilia.html",
-    ("about-nl.htm", "nl", "about"): "/nl/about.html",
-    ("contact-nl.htm", "nl", "contact"): "/nl/contact.html",
-}
+# ── Redirect stub (cs/index.html → /) ─────────────────────────────────────
+# GitHub Pages does not support server-side redirects, so the duplicate Czech
+# homepage at /cs/index.html is replaced with a 0-second meta-refresh stub
+# pointing at the canonical root homepage. Google treats this as a redirect.
 
 
 def redirect_stub_html(new_url):
@@ -1053,20 +1157,6 @@ def write_redirect_stub(out_path, new_url):
         f.write(redirect_stub_html(new_url))
 
 
-def generate_redirect_stubs(base_url, out_dir):
-    """Generate small HTML stub files at old URLs that redirect to new URLs.
-    
-    GitHub Pages does not support server-side 301 redirects, so we create
-    stub files with a 0-second meta refresh. Google treats this as a
-    permanent redirect and transfers ranking signals to the new URL.
-    """
-    for (old_filename, _lang, _page_id), new_path in OLD_URL_MAP.items():
-        new_url = f"{base_url}{new_path}"
-        out_path = os.path.join(out_dir, old_filename)
-        write_redirect_stub(out_path, new_url)
-        print(f"✓  Redirect stub: {old_filename} → {new_url}")
-
-
 # ── Build ──────────────────────────────────────────────────────────────────
 
 def build():
@@ -1091,7 +1181,7 @@ def build():
         source_output_paths[filename] = page_output_path(out_dir, lang, filename, active)
         filename_by_active_lang.setdefault(active, {})[lang] = filename
 
-    page_ids = ["index", "keyboards", "midi", "organ", "services", "cecilia", "tabula-magna", "about", "contact"]
+    page_ids = ["index", "keyboards", "midi", "organ", "services", "tabula-magna", "about", "contact"]
 
     for filename, lang, title, h1, active, keywords, description in PAGES:
         # Read content snippet
@@ -1123,6 +1213,8 @@ def build():
             "en": page_public_url(base_url, "en", filename_by_active_lang[active]["en"], active),
             "de": page_public_url(base_url, "de", filename_by_active_lang[active]["de"], active),
             "nl": page_public_url(base_url, "nl", filename_by_active_lang[active]["nl"], active),
+            "it": page_public_url(base_url, "it", filename_by_active_lang[active]["it"], active),
+            "pl": page_public_url(base_url, "pl", filename_by_active_lang[active]["pl"], active),
         }
         alternate_urls["x-default"] = alternate_urls["cs"]
 
@@ -1158,16 +1250,19 @@ def build():
             en_url=alternate_urls["en"],
             de_url=alternate_urls["de"],
             nl_url=alternate_urls["nl"],
+            it_url=alternate_urls["it"],
+            pl_url=alternate_urls["pl"],
             x_default_url=alternate_urls["x-default"],
             cs_link=lang_switch_links["cs"],
             en_link=lang_switch_links["en"],
             de_link=lang_switch_links["de"],
             nl_link=lang_switch_links["nl"],
+            it_link=lang_switch_links["it"],
+            pl_link=lang_switch_links["pl"],
             midi_url=nav_urls["midi"],
             keyboards_url=nav_urls["keyboards"],
             organ_url=nav_urls["organ"],
             services_url=nav_urls["services"],
-            cecilia_url=nav_urls["cecilia"],
             tabula_url=nav_urls["tabula-magna"],
             about_url=nav_urls["about"],
             contact_url=nav_urls["contact"],
@@ -1178,7 +1273,6 @@ def build():
             active_keyboards=active_class("keyboards", active),
             active_organ=active_class("organ", active),
             active_services=active_class("services", active),
-            active_cecilia=active_class("cecilia", active),
             active_tabula=active_class("tabula-magna", active),
             active_about=active_class("about", active),
             active_contact=active_class("contact", active),
@@ -1211,7 +1305,7 @@ def build():
         # Fix page links: in cs/ folder they point to same-folder, but at root they
         # need the cs/ prefix for non-index pages. (Homepage and language-switch
         # links are root-absolute, so they need no rewriting.)
-        for page_id in ["keyboards", "midi-modules", "organ", "services", "cecilia", "tabula-magna", "about", "contact"]:
+        for page_id in ["keyboards", "midi-modules", "organ", "services", "tabula-magna", "about", "contact"]:
             slug = page_id
             root_html = root_html.replace(f'href="{slug}.html"', f'href="cs/{slug}.html"')
         with open(root_index_out, "w", encoding="utf-8") as f:
@@ -1225,7 +1319,6 @@ def build():
         print(f"✓  Redirect stub: cs/index.html → {base_url}/")
 
     generate_sitemap(PAGES, base_url, out_dir)
-    generate_redirect_stubs(base_url, out_dir)
 
 
 if __name__ == "__main__":
