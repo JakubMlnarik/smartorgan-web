@@ -261,7 +261,7 @@ def generate_json_ld(page_id, lang, title, description, canonical_url, base_url,
 
     # Product images
     product_images = {
-        "keyboards": "https://smartorgan.cz/img/keyboard-view1.jpg",
+        "keyboards": "https://smartorgan.cz/img/kinetic-keyboard/keyboard-view1.jpg",
         "midi": "https://smartorgan.cz/img/MIDI-module.jpg",
         "tabula-magna": "https://smartorgan.cz/img/tabula-magna-main.jpg",
     }
