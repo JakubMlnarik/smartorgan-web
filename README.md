@@ -51,7 +51,6 @@ Each language has its own folder. The root `index.html` is a copy of the Czech h
 
 ### Czech (`cs/`)
 - `cs/index.html` (also copied to root `index.html`)
-- `cs/cecilia.html`
 - `cs/organ.html`
 - `cs/services.html`
 - `cs/contact.html`
@@ -62,7 +61,6 @@ Each language has its own folder. The root `index.html` is a copy of the Czech h
 
 ### English (`en/`)
 - `en/index.html`
-- `en/cecilia.html`
 - `en/organ.html`
 - `en/services.html`
 - `en/contact.html`
@@ -73,7 +71,6 @@ Each language has its own folder. The root `index.html` is a copy of the Czech h
 
 ### German (`de/`)
 - `de/index.html`
-- `de/cecilia.html`
 - `de/organ.html`
 - `de/services.html`
 - `de/contact.html`
@@ -84,7 +81,6 @@ Each language has its own folder. The root `index.html` is a copy of the Czech h
 
 ### Dutch (`nl/`)
 - `nl/index.html`
-- `nl/cecilia.html`
 - `nl/organ.html`
 - `nl/services.html`
 - `nl/contact.html`
@@ -95,7 +91,6 @@ Each language has its own folder. The root `index.html` is a copy of the Czech h
 
 ### Italian (`it/`)
 - `it/index.html`
-- `it/cecilia.html`
 - `it/organ.html`
 - `it/services.html`
 - `it/contact.html`
@@ -106,7 +101,6 @@ Each language has its own folder. The root `index.html` is a copy of the Czech h
 
 ### Polish (`pl/`)
 - `pl/index.html`
-- `pl/cecilia.html`
 - `pl/organ.html`
 - `pl/services.html`
 - `pl/contact.html`

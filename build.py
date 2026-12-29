@@ -185,7 +185,6 @@ def generate_json_ld(page_id, lang, title, description, canonical_url, base_url,
         "keyboards": ("Klaviatury", "Keyboards", "Keyboards", "Keyboards", "Tastiere", "Klawiatury"),
         "midi":      ("MIDI moduly", "MIDI Modules", "MIDI-Module", "MIDI-modules", "Moduli MIDI", "Moduły MIDI"),
         "organ":     ("Varhany", "Organs", "Orgeln", "Orgels", "Organi", "Organy"),
-        "cecilia":   ("Cecilia", "Cecilia", "Cecilia", "Cecilia", "Cecilia", "Cecilia"),
         "tabula-magna": ("Tabula Magna", "Tabula Magna", "Tabula Magna", "Tabula Magna", "Tabula Magna", "Tabula Magna"),
         "services":  ("Služby", "Services", "Dienstleistungen", "Diensten", "Servizi", "Usługi"),
         "about":     ("O mně", "About", "Über mich", "Over mij", "Chi sono", "O mnie"),
@@ -338,12 +337,6 @@ PAGES = [
      "varhanní klaviatura, kinetická klaviatura, Druckpunkt, MIDI klaviatura, varhanní manuál, hall senzory, hauptwerk klaviatura, MIDI elektronika, MIDI DIY",
      "Mechanické varhanní klaviatury s nastavitelným Druckpunktem a kinetickým projevem. 61 kláves, dřevěné klávesy, hliníkový rám, MIDI elektronika, MIDI výstup. Ideální pro Hauptwerk a digitální varhany."),
 
-    ("cs/cecilia.html", "cs",
-     "Cecilia — zvukový systém pro digitální varhany | MIDI expandér",
-     "Zvukový systém Cecilia",
-     "cecilia",
-     "cecilia, MIDI, expandér, varhanní modul, zvukový modul, digitální varhany",
-     "Cecilia — výkonný zvukový systém a MIDI expandér pro stavbu digitálních varhan. Ideální doplněk k Hauptwerk a GrandOrgue."),
 
     ("cs/tabula-magna.html", "cs",
      "Tabula Magna — MIDI jednotka rejstříkových tabů pro Hauptwerk | 40 rejstříkových tabů s LCD",
@@ -402,12 +395,6 @@ PAGES = [
      "organ MIDI keyboard, kinetic keyboard Druckpunkt, organ keyboard touch, Hauptwerk keyboard, MIDI keyboard weighted, mechanical organ keyboard, organ console keyboard, organ manual MIDI, MIDI electronics, MIDI DIY",
      "Custom mechanical organ MIDI keyboards with authentic Druckpunkt touch and kinetic inertial response. 61 wooden keys, hall sensors, MIDI electronics, MIDI output. Perfect for Hauptwerk consoles, digital organs, and organ keyboard players seeking professional feel."),
 
-    ("en/cecilia.html", "en",
-     "Cecilia — Sound System for Digital Organs | MIDI Expander & Organ Module",
-     "Organ sound system Cecilia",
-     "cecilia",
-     "cecilia, MIDI, expander, organ module, organ unit, sound engine, digital organ sound",
-     "Cecilia — a powerful sound system and MIDI expander for building digital organs. A perfect companion for Hauptwerk and GrandOrgue setups."),
 
     ("en/tabula-magna.html", "en",
      "Tabula Magna — MIDI Stop-Tab Unit for Hauptwerk | 40 Labelled Stop Tabs",
@@ -466,12 +453,6 @@ PAGES = [
      "Orgelkeyboard, kinetisches Keyboard, Druckpunkt, MIDI-Keyboard, Orgelmanual, Hall-Sensoren, Hauptwerk-Keyboard, digitales Orgelkeyboard, MIDI-Elektronik, MIDI DIY",
      "Mechanische Orgelkeyboards mit einstellbarem Druckpunkt und kinetischem Gefühl. 61 Tasten, Holztasten, Aluminiumrahmen, MIDI-Elektronik, MIDI-Ausgang. Perfekt für Hauptwerk und digitale Orgelspieltische."),
 
-    ("de/cecilia.html", "de",
-     "Cecilia — Klangsystem für digitale Orgeln | MIDI-Expander & Orgelmodul",
-     "Orgelklangsystem Cecilia",
-     "cecilia",
-     "Cecilia, MIDI, Expander, Orgelmodul, Orgeleinheit, Klangengine, digitaler Orgelklang",
-     "Cecilia — ein leistungsstarkes Klangsystem und MIDI-Expander für den Bau digitaler Orgeln. Ein perfekter Begleiter für Hauptwerk- und GrandOrgue-Setups."),
 
     ("de/tabula-magna.html", "de",
      "Tabula Magna — MIDI-Registertab-Einheit für Hauptwerk | 40 beschriftete Registertabs",
@@ -530,12 +511,6 @@ PAGES = [
      "orgelkeyboard, kinetisch keyboard, Druckpunkt, MIDI-keyboard, orgelmanuaal, Hall-sensoren, Hauptwerk-keyboard, digitaal orgelkeyboard, MIDI-elektronica, MIDI DIY",
      "Mechanische orgelkeyboards met instelbare Druckpunkt en kinetisch gevoel. 61 toetsen, houten toetsen, aluminium frame, MIDI-elektronica, MIDI-uitgang. Perfect voor Hauptwerk en digitale orgelspeeltafels."),
 
-    ("nl/cecilia.html", "nl",
-     "Cecilia — Geluidssysteem voor digitale orgels | MIDI-expander & orgelmodule",
-     "Orgelgeluidssysteem Cecilia",
-     "cecilia",
-     "Cecilia, MIDI, expander, orgelmodule, orgeleenheid, geluidsengine, digitale orgelgeluid",
-     "Cecilia — een krachtig geluidssysteem en MIDI-expander voor het bouwen van digitale orgels. Een perfecte aanvulling voor Hauptwerk- en GrandOrgue-opstellingen."),
 
     ("nl/tabula-magna.html", "nl",
      "Tabula Magna — MIDI-registertab-eenheid voor Hauptwerk | 40 gelabelde registertabs",
@@ -594,12 +569,6 @@ PAGES = [
      "tastiera MIDI per organo, tastiera cinetica Druckpunkt, tocco tastiera organo, tastiera Hauptwerk, tastiera MIDI pesata, tastiera organo meccanica, tastiera consolle organo, manuale organo MIDI, elettronica MIDI, MIDI fai-da-te",
      "Tastiere MIDI per organo meccaniche su misura con autentico tocco Druckpunkt e risposta inerziale cinetica. 61 tasti in legno, sensori Hall, elettronica MIDI, uscita MIDI. Perfette per consolle Hauptwerk, organi digitali e organisti che cercano una sensazione professionale."),
 
-    ("it/cecilia.html", "it",
-     "Cecilia — sistema sonoro per organi digitali | Expander MIDI e modulo organo",
-     "Sistema sonoro per organo Cecilia",
-     "cecilia",
-     "cecilia, MIDI, expander, modulo organo, unità organo, motore sonoro, suono organo digitale",
-     "Cecilia — un potente sistema sonoro ed expander MIDI per la costruzione di organi digitali. Un complemento perfetto per installazioni Hauptwerk e GrandOrgue."),
 
     ("it/tabula-magna.html", "it",
      "Tabula Magna — unità MIDI per placchette di registro per Hauptwerk | 40 placchette etichettate",
@@ -658,12 +627,6 @@ PAGES = [
      "klawiatura MIDI organowa, klawiatura kinetyczna Druckpunkt, sposób gry klawiatury organowej, klawiatura Hauptwerk, klawiatura MIDI ważona, mechaniczna klawiatura organowa, klawiatura konsoli organowej, manuał organowy MIDI, elektronika MIDI, MIDI DIY",
      "Mechaniczne klawiatury MIDI do organów na zamówienie z autentycznym sposobem gry Druckpunkt i kinetyczną odpowiedzią inercyjną. 61 drewnianych klawiszy, czujniki Halla, elektronika MIDI, wyjście MIDI. Idealne do konsoli Hauptwerk, organów cyfrowych i dla organistów szukających profesjonalnego odczucia."),
 
-    ("pl/cecilia.html", "pl",
-     "Cecilia — system dźwiękowy do organów cyfrowych | Expander MIDI i moduł organowy",
-     "System dźwiękowy organów Cecilia",
-     "cecilia",
-     "cecilia, MIDI, expander, moduł organowy, jednostka organowa, silnik dźwięku, dźwięk organów cyfrowych",
-     "Cecilia — potężny system dźwiękowy i expander MIDI do budowy organów cyfrowych. Doskonałe uzupełnienie zestawów Hauptwerk i GrandOrgue."),
 
     ("pl/tabula-magna.html", "pl",
      "Tabula Magna — jednostka MIDI do płytek rejestrowych dla Hauptwerk | 40 oznaczonych płytek",
@@ -757,7 +720,6 @@ PAGE_LABELS = {
         "keyboards": "Klaviatury",
         "organ": "Varhany",
         "services": "Služby",
-        "cecilia": "Cecilia",
         "tabula-magna": "Tabula Magna",
         "about": "O mně",
         "contact": "Kontakt",
@@ -768,7 +730,6 @@ PAGE_LABELS = {
         "keyboards": "Keyboards",
         "organ": "Organs",
         "services": "Services",
-        "cecilia": "Cecilia",
         "tabula-magna": "Tabula Magna",
         "about": "About",
         "contact": "Contact",
@@ -779,7 +740,6 @@ PAGE_LABELS = {
         "keyboards": "Keyboards",
         "organ": "Orgeln",
         "services": "Dienstleistungen",
-        "cecilia": "Cecilia",
         "tabula-magna": "Tabula Magna",
         "about": "Über mich",
         "contact": "Kontakt",
@@ -790,7 +750,6 @@ PAGE_LABELS = {
         "keyboards": "Keyboards",
         "organ": "Orgels",
         "services": "Diensten",
-        "cecilia": "Cecilia",
         "tabula-magna": "Tabula Magna",
         "about": "Over mij",
         "contact": "Contact",
@@ -801,7 +760,6 @@ PAGE_LABELS = {
         "keyboards": "Tastiere",
         "organ": "Organi",
         "services": "Servizi",
-        "cecilia": "Cecilia",
         "tabula-magna": "Tabula Magna",
         "about": "Chi sono",
         "contact": "Contatti",
@@ -812,7 +770,6 @@ PAGE_LABELS = {
         "keyboards": "Klawiatury",
         "organ": "Organy",
         "services": "Usługi",
-        "cecilia": "Cecilia",
         "tabula-magna": "Tabula Magna",
         "about": "O mnie",
         "contact": "Kontakt",
@@ -906,7 +863,6 @@ def render_html(
     keyboards_url,
     organ_url,
     services_url,
-    cecilia_url,
     tabula_url,
     about_url,
     contact_url,
@@ -917,7 +873,6 @@ def render_html(
     active_keyboards,
     active_organ,
     active_services,
-    active_cecilia,
     active_tabula,
     active_about,
     active_contact,
@@ -984,7 +939,6 @@ def render_html(
         <a href="{keyboards_url}"{active_keyboards}>{keyboards_label}</a>
         <a href="{organ_url}"{active_organ}>{organ_label}</a>
         <a href="{services_url}"{active_services}>{services_label}</a>
-        <a href="{cecilia_url}"{active_cecilia}>{cecilia_label}</a>
         <a href="{about_url}"{active_about}>{about_label}</a>
         <a href="{contact_url}"{active_contact}>{contact_label}</a>
       </div>
@@ -1049,8 +1003,6 @@ def render_html(
         organ_label=html.escape(labels["organ"]),
         services_url=services_url,
         services_label=html.escape(labels["services"]),
-        cecilia_url=cecilia_url,
-        cecilia_label=html.escape(labels["cecilia"]),
         tabula_url=tabula_url,
         tabula_label=html.escape(labels["tabula-magna"]),
         about_url=about_url,
@@ -1062,7 +1014,6 @@ def render_html(
         active_keyboards=active_keyboards,
         active_organ=active_organ,
         active_services=active_services,
-        active_cecilia=active_cecilia,
         active_tabula=active_tabula,
         active_about=active_about,
         active_contact=active_contact,
@@ -1095,7 +1046,6 @@ SITEMAP_PRIORITIES = {
     "organ": "0.9",
     "keyboards": "0.8",
     "midi": "0.8",
-    "cecilia": "0.3",
     "tabula-magna": "0.9",
     "services": "0.6",
     "about": "0.5",
@@ -1107,7 +1057,6 @@ SITEMAP_FREQUENCIES = {
     "organ": "monthly",
     "keyboards": "monthly",
     "midi": "monthly",
-    "cecilia": "yearly",
     "tabula-magna": "monthly",
     "services": "yearly",
     "about": "yearly",
@@ -1230,7 +1179,7 @@ def build():
         source_output_paths[filename] = page_output_path(out_dir, lang, filename, active)
         filename_by_active_lang.setdefault(active, {})[lang] = filename
 
-    page_ids = ["index", "keyboards", "midi", "organ", "services", "cecilia", "tabula-magna", "about", "contact"]
+    page_ids = ["index", "keyboards", "midi", "organ", "services", "tabula-magna", "about", "contact"]
 
     for filename, lang, title, h1, active, keywords, description in PAGES:
         # Read content snippet
@@ -1312,7 +1261,6 @@ def build():
             keyboards_url=nav_urls["keyboards"],
             organ_url=nav_urls["organ"],
             services_url=nav_urls["services"],
-            cecilia_url=nav_urls["cecilia"],
             tabula_url=nav_urls["tabula-magna"],
             about_url=nav_urls["about"],
             contact_url=nav_urls["contact"],
@@ -1323,7 +1271,6 @@ def build():
             active_keyboards=active_class("keyboards", active),
             active_organ=active_class("organ", active),
             active_services=active_class("services", active),
-            active_cecilia=active_class("cecilia", active),
             active_tabula=active_class("tabula-magna", active),
             active_about=active_class("about", active),
             active_contact=active_class("contact", active),
@@ -1356,7 +1303,7 @@ def build():
         # Fix page links: in cs/ folder they point to same-folder, but at root they
         # need the cs/ prefix for non-index pages. (Homepage and language-switch
         # links are root-absolute, so they need no rewriting.)
-        for page_id in ["keyboards", "midi-modules", "organ", "services", "cecilia", "tabula-magna", "about", "contact"]:
+        for page_id in ["keyboards", "midi-modules", "organ", "services", "tabula-magna", "about", "contact"]:
             slug = page_id
             root_html = root_html.replace(f'href="{slug}.html"', f'href="cs/{slug}.html"')
         with open(root_index_out, "w", encoding="utf-8") as f:
