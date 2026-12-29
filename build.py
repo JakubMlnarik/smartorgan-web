@@ -234,12 +234,12 @@ def generate_json_ld(page_id, lang, title, description, canonical_url, base_url,
     # Add Product schema for product pages
     product_names = {
         "keyboards": {
-            "cs": "Kinetická varhanní klaviatura",
-            "en": "Kinetic Organ Keyboard",
-            "de": "Kinetisches Orgelkeyboard",
-            "nl": "Kinetisch orgelkeyboard",
-            "it": "Tastiera organo cinetica",
-            "pl": "Kinetyczna klawiatura organowa",
+            "cs": "Varhanní klaviatury — kinetický a klasický model",
+            "en": "Organ Keyboards — Kinetic and Classic models",
+            "de": "Orgelkeyboards — Kinetic- und Classic-Modell",
+            "nl": "Orgelkeyboards — Kinetic- en Classic-model",
+            "it": "Tastiere per organo — modelli Kinetic e Classic",
+            "pl": "Klawiatury organowe — modele Kinetic i Classic",
         },
         "midi": {
             "cs": "MIDI moduly pro digitální varhany",
@@ -269,12 +269,12 @@ def generate_json_ld(page_id, lang, title, description, canonical_url, base_url,
     # Price data for product pages
     product_prices = {
         "keyboards": {
-            "cs": {"price": 44000, "currency": "CZK"},
-            "en": {"price": 1820, "currency": "EUR"},
-            "de": {"price": 1820, "currency": "EUR"},
-            "nl": {"price": 1820, "currency": "EUR"},
-            "it": {"price": 1820, "currency": "EUR"},
-            "pl": {"price": 1820, "currency": "EUR"},
+            "cs": {"low_price": 31000, "high_price": 44000, "currency": "CZK", "count": 2},
+            "en": {"low_price": 1300, "high_price": 1820, "currency": "EUR", "count": 2},
+            "de": {"low_price": 1300, "high_price": 1820, "currency": "EUR", "count": 2},
+            "nl": {"low_price": 1300, "high_price": 1820, "currency": "EUR", "count": 2},
+            "it": {"low_price": 1300, "high_price": 1820, "currency": "EUR", "count": 2},
+            "pl": {"low_price": 1300, "high_price": 1820, "currency": "EUR", "count": 2},
         },
         "midi": {
             "cs": {"low_price": 1700, "high_price": 2300, "currency": "CZK", "count": 5},
@@ -299,9 +299,11 @@ def generate_json_ld(page_id, lang, title, description, canonical_url, base_url,
         price_info = product_prices.get(page_id, {}).get(lang, {})
         if page_id == "keyboards":
             product_entry["offers"] = {
-                "@type": "Offer",
-                "price": price_info["price"],
+                "@type": "AggregateOffer",
+                "lowPrice": price_info["low_price"],
+                "highPrice": price_info["high_price"],
                 "priceCurrency": price_info["currency"],
+                "offerCount": price_info["count"],
                 "availability": "https://schema.org/InStock",
                 "url": canonical_url,
             }
@@ -331,11 +333,11 @@ PAGES = [
      "Výroba digitálních varhan, MIDI modulů, MIDI desek a unikátních kinetických klaviatur s Druckpunktem. Pedálnice, hrací stoly, cvičné varhany pro Hauptwerk a GrandOrgue. MIDI elektronika pro profesionály i MIDI DIY."),
 
     ("cs/keyboards.html", "cs",
-     "Varhanní klaviatury s kinetickým projevem | MIDI klaviatury pro Hauptwerk",
+     "Varhanní klaviatury — kinetický a klasický model | MIDI klaviatury pro Hauptwerk",
      "Varhanní klaviatury",
      "keyboards",
-     "varhanní klaviatura, kinetická klaviatura, Druckpunkt, MIDI klaviatura, varhanní manuál, hall senzory, hauptwerk klaviatura, MIDI elektronika, MIDI DIY",
-     "Mechanické varhanní klaviatury s nastavitelným Druckpunktem a kinetickým projevem. 61 kláves, dřevěné klávesy, hliníkový rám, MIDI elektronika, MIDI výstup. Ideální pro Hauptwerk a digitální varhany."),
+     "varhanní klaviatura, kinetická klaviatura, klasická varhanní klaviatura, pérová klaviatura, kompasové pružiny, Druckpunkt, MIDI klaviatura, varhanní manuál, hall senzory, hauptwerk klaviatura, MIDI elektronika, MIDI DIY",
+     "Dva modely mechanických varhanních MIDI klaviatur: kinetický se setrvačnými raménky a klasický s tradičními kompasovými pružinami. 61 dřevěných kláves, nastavitelný Druckpunkt, Hallovy senzory, MIDI elektronika. Pro Hauptwerk a digitální varhany."),
 
 
     ("cs/tabula-magna.html", "cs",
@@ -389,11 +391,11 @@ PAGES = [
      "Digital organs, organ keyboards with kinetic touch, and MIDI modules and MIDI electronics for Hauptwerk. Custom consoles, pedalboards, and practice organs for organ builders and MIDI DIY enthusiasts."),
 
     ("en/keyboards.html", "en",
-     "Organ MIDI Keyboards with Kinetic Touch & Druckpunkt | Hauptwerk Console Keyboards",
+     "Organ MIDI Keyboards — Kinetic & Classic Models | Hauptwerk Console Keyboards",
      "Organ Keyboards",
      "keyboards",
-     "organ MIDI keyboard, kinetic keyboard Druckpunkt, organ keyboard touch, Hauptwerk keyboard, MIDI keyboard weighted, mechanical organ keyboard, organ console keyboard, organ manual MIDI, MIDI electronics, MIDI DIY",
-     "Custom mechanical organ MIDI keyboards with authentic Druckpunkt touch and kinetic inertial response. 61 wooden keys, hall sensors, MIDI electronics, MIDI output. Perfect for Hauptwerk consoles, digital organs, and organ keyboard players seeking professional feel."),
+     "organ MIDI keyboard, kinetic keyboard Druckpunkt, classic organ keyboard, compass spring keyboard, organ keyboard touch, Hauptwerk keyboard, MIDI keyboard weighted, mechanical organ keyboard, organ console keyboard, organ manual MIDI, MIDI electronics, MIDI DIY",
+     "Two mechanical organ MIDI keyboard models: Kinetic with weighted inertial lever arms, and Classic with traditional compass springs. 61 wooden keys, adjustable Druckpunkt, Hall sensors, MIDI electronics. For Hauptwerk consoles and digital organs."),
 
 
     ("en/tabula-magna.html", "en",
@@ -447,11 +449,11 @@ PAGES = [
      "Digitale Orgeln, Orgelkeyboards mit kinetischer Ansprache und MIDI-Module und MIDI-Elektronik für Hauptwerk. Kundenspezifische Spieltische, Pedalboards und Übungsorgeln für Orgelbauer und MIDI-DIY-Enthusiasten."),
 
     ("de/keyboards.html", "de",
-     "Orgelkeyboards mit kinetischer Ansprache | MIDI-Keyboards für Hauptwerk & digitale Orgeln",
+     "Orgel-MIDI-Keyboards — Kinetic & Classic Modelle | Hauptwerk-Spieltisch-Keyboards",
      "Orgelkeyboards",
      "keyboards",
-     "Orgelkeyboard, kinetisches Keyboard, Druckpunkt, MIDI-Keyboard, Orgelmanual, Hall-Sensoren, Hauptwerk-Keyboard, digitales Orgelkeyboard, MIDI-Elektronik, MIDI DIY",
-     "Mechanische Orgelkeyboards mit einstellbarem Druckpunkt und kinetischem Gefühl. 61 Tasten, Holztasten, Aluminiumrahmen, MIDI-Elektronik, MIDI-Ausgang. Perfekt für Hauptwerk und digitale Orgelspieltische."),
+     "Orgelkeyboard, kinetisches Keyboard, klassisches Orgelkeyboard, Kompassfeder-Keyboard, Druckpunkt, MIDI-Keyboard, Orgelmanual, Hall-Sensoren, Hauptwerk-Keyboard, digitales Orgelkeyboard, MIDI-Elektronik, MIDI DIY",
+     "Zwei mechanische Orgel-MIDI-Keyboards: Kinetic mit gewichteten Trägheitshebeln und Classic mit traditionellen Kompassfedern. 61 Holztasten, einstellbarer Druckpunkt, Hall-Sensoren, MIDI-Elektronik. Für Hauptwerk und digitale Orgeln."),
 
 
     ("de/tabula-magna.html", "de",
@@ -505,11 +507,11 @@ PAGES = [
      "Digitale orgels, orgelkeyboards met kinetische aanslag en MIDI-modules en MIDI-elektronica voor Hauptwerk. Op maat gemaakte speeltafels, pedaalborden en oefenorgels voor orgelbouwers en MIDI-DIY-liefhebbers."),
 
     ("nl/keyboards.html", "nl",
-     "Orgelkeyboards met kinetische aanslag | MIDI-keyboards voor Hauptwerk & digitale orgels",
+     "Orgel-MIDI-keyboards — Kinetic & Classic modellen | Hauptwerk-speeltafel-keyboards",
      "Orgelkeyboards",
      "keyboards",
-     "orgelkeyboard, kinetisch keyboard, Druckpunkt, MIDI-keyboard, orgelmanuaal, Hall-sensoren, Hauptwerk-keyboard, digitaal orgelkeyboard, MIDI-elektronica, MIDI DIY",
-     "Mechanische orgelkeyboards met instelbare Druckpunkt en kinetisch gevoel. 61 toetsen, houten toetsen, aluminium frame, MIDI-elektronica, MIDI-uitgang. Perfect voor Hauptwerk en digitale orgelspeeltafels."),
+     "orgelkeyboard, kinetisch keyboard, klassiek orgelkeyboard, kompasveer-keyboard, Druckpunkt, MIDI-keyboard, orgelmanuaal, Hall-sensoren, Hauptwerk-keyboard, digitaal orgelkeyboard, MIDI-elektronica, MIDI DIY",
+     "Twee mechanische orgel-MIDI-keyboards: Kinetic met verzwaarde traagheidshefbomen en Classic met traditionele kompasveren. 61 houten toetsen, instelbare Druckpunkt, Hall-sensoren, MIDI-elektronica. Voor Hauptwerk en digitale orgels."),
 
 
     ("nl/tabula-magna.html", "nl",
@@ -563,11 +565,11 @@ PAGES = [
      "Organi digitali, tastiere per organo con tocco cinetico e moduli MIDI ed elettronica MIDI per Hauptwerk. Consolle su misura, pedaletti e organi da studio per costruttori di organi e appassionati di MIDI fai-da-te."),
 
     ("it/keyboards.html", "it",
-     "Tastiere per organo con tocco cinetico e Druckpunkt | Tastiere per consolle Hauptwerk",
+     "Tastiere MIDI per organo — modelli Kinetic e Classic | Tastiere per consolle Hauptwerk",
      "Tastiere per organo",
      "keyboards",
-     "tastiera MIDI per organo, tastiera cinetica Druckpunkt, tocco tastiera organo, tastiera Hauptwerk, tastiera MIDI pesata, tastiera organo meccanica, tastiera consolle organo, manuale organo MIDI, elettronica MIDI, MIDI fai-da-te",
-     "Tastiere MIDI per organo meccaniche su misura con autentico tocco Druckpunkt e risposta inerziale cinetica. 61 tasti in legno, sensori Hall, elettronica MIDI, uscita MIDI. Perfette per consolle Hauptwerk, organi digitali e organisti che cercano una sensazione professionale."),
+     "tastiera MIDI per organo, tastiera cinetica Druckpunkt, tastiera organo classica, tastiera a molle a compasso, tocco tastiera organo, tastiera Hauptwerk, tastiera MIDI pesata, tastiera organo meccanica, tastiera consolle organo, manuale organo MIDI, elettronica MIDI, MIDI fai-da-te",
+     "Due modelli di tastiere MIDI per organo meccaniche: Kinetic con bracci inerziali zavorrati e Classic con tradizionali molle a compasso. 61 tasti in legno, Druckpunkt regolabile, sensori Hall, elettronica MIDI. Per Hauptwerk e organi digitali."),
 
 
     ("it/tabula-magna.html", "it",
@@ -621,11 +623,11 @@ PAGES = [
      "Organy cyfrowe, klawiatury organowe z kinetycznym sposobem gry oraz moduły MIDI i elektronika MIDI dla Hauptwerk. Konsole na zamówienie, pedały i organy do ćwiczeń dla budowniczych organów i pasjonatów MIDI DIY."),
 
     ("pl/keyboards.html", "pl",
-     "Klawiatury organowe z kinetycznym sposobem gry i Druckpunktem | Klawiatury do konsoli Hauptwerk",
+     "Klawiatury MIDI organowe — modele Kinetic i Classic | Klawiatury do konsoli Hauptwerk",
      "Klawiatury organowe",
      "keyboards",
-     "klawiatura MIDI organowa, klawiatura kinetyczna Druckpunkt, sposób gry klawiatury organowej, klawiatura Hauptwerk, klawiatura MIDI ważona, mechaniczna klawiatura organowa, klawiatura konsoli organowej, manuał organowy MIDI, elektronika MIDI, MIDI DIY",
-     "Mechaniczne klawiatury MIDI do organów na zamówienie z autentycznym sposobem gry Druckpunkt i kinetyczną odpowiedzią inercyjną. 61 drewnianych klawiszy, czujniki Halla, elektronika MIDI, wyjście MIDI. Idealne do konsoli Hauptwerk, organów cyfrowych i dla organistów szukających profesjonalnego odczucia."),
+     "klawiatura MIDI organowa, klawiatura kinetyczna Druckpunkt, klasyczna klawiatura organowa, klawiatura sprężynowa, sposób gry klawiatury organowej, klawiatura Hauptwerk, klawiatura MIDI ważona, mechaniczna klawiatura organowa, klawiatura konsoli organowej, manuał organowy MIDI, elektronika MIDI, MIDI DIY",
+     "Dwa modele mechanicznych klawiatur MIDI do organów: Kinetic z obciążonymi dźwigniami inercyjnymi i Classic z tradycyjnymi sprężynami kompasowymi. 61 drewnianych klawiszy, regulowany Druckpunkt, czujniki Halla, elektronika MIDI. Do Hauptwerk i organów cyfrowych."),
 
 
     ("pl/tabula-magna.html", "pl",
