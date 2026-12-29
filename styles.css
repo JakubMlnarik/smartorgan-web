@@ -413,27 +413,32 @@ h3 {
   margin: 0 0 12px 20px !important;
 }
 
-/* ── MIDI Module Cards (target inline-styled divs) ──────────── */
+/* ── MIDI Module Product Cards (target inline-styled divs) ──── */
 #main-frame #content .text div[style*="border:1px solid"] {
+  position: relative;
   border: 1px solid var(--color-border) !important;
+  border-left: 4px solid var(--color-accent) !important;
   border-radius: var(--radius-md) !important;
-  padding: 20px 24px !important;
-  margin-bottom: 16px !important;
-  background: var(--color-surface);
+  padding: 22px 26px !important;
+  margin-bottom: 20px !important;
+  background: #fbf9f5;
   box-shadow: var(--shadow-sm);
-  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
 
 #main-frame #content .text div[style*="border:1px solid"]:hover {
   box-shadow: var(--shadow-md);
   border-color: var(--color-accent) !important;
+  transform: translateY(-2px);
 }
 
 #main-frame #content .text div[style*="border:1px solid"] h2 {
   margin-top: 0 !important;
-  font-size: 1.15rem;
-  border-bottom: none;
-  padding-bottom: 0;
+  margin-bottom: 0.6em;
+  font-size: 1.2rem;
+  color: var(--color-primary);
+  border-bottom: 1px solid var(--color-border-light);
+  padding-bottom: 0.4em;
 }
 
 #main-frame #content .text div[style*="border:1px solid"] p {
@@ -578,6 +583,10 @@ h3 {
     white-space: nowrap;
     font-size: 0.85rem;
     padding: 8px 12px;
+  }
+
+  #main-frame #content .text div[style*="border:1px solid"] {
+    padding: 18px 18px !important;
   }
 
   #main-frame #footer {
