@@ -29,7 +29,7 @@ This regenerates all `.html` / `.htm` files in the project root and automaticall
 |---|---|
 | `build.py` | Generator script with templates + page metadata |
 | `content/` | Page-specific content — just the `<div class="text">` interior |
-| `*.html`, `*.htm`, `*-cz.html`, `*-cz.htm` | **Generated** output (54 files) |
+| `index.html`, `{cs,en,de,nl,it,pl}/*.html` | **Generated** output (55 files) |
 | `styles.css` | Stylesheet (not generated) |
 
 ## Workflow
@@ -41,7 +41,7 @@ This regenerates all `.html` / `.htm` files in the project root and automaticall
 
 ## Regenerated files
 
-Each language has its own folder. The root `index.html` is a copy of the Czech homepage, and the old flat `.htm` URLs are generated as redirect stubs.
+Each language has its own folder. The root `index.html` is a copy of the Czech homepage; `cs/index.html` is a redirect stub to `/` so the Czech homepage has a single canonical URL.
 
 ### Czech (`cs/`)
 - `cs/index.html` (also copied to root `index.html`)
