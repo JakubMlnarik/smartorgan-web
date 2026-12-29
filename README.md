@@ -1,6 +1,6 @@
 # smartorgan.cz — static site generator
 
-A minimal Python script that eliminates HTML redundancy (header, footer, menu, boilerplate) across the site's 10 pages (5 pages × 2 languages).
+A minimal Python script that eliminates HTML redundancy (header, footer, menu, boilerplate) across the site's pages (9 pages × 6 languages).
 
 ## Prerequisites
 
@@ -29,7 +29,7 @@ This regenerates all `.html` / `.htm` files in the project root and automaticall
 |---|---|
 | `build.py` | Generator script with templates + page metadata |
 | `content/` | Page-specific content — just the `<div class="text">` interior |
-| `*.html`, `*.htm`, `*-cz.html`, `*-cz.htm` | **Generated** output (16 files) |
+| `*.html`, `*.htm`, `*-cz.html`, `*-cz.htm` | **Generated** output (54 files) |
 | `styles.css` | Stylesheet (not generated) |
 
 ## Workflow
@@ -41,22 +41,70 @@ This regenerates all `.html` / `.htm` files in the project root and automaticall
 
 ## Regenerated files
 
-### English (default — no suffix)
-- `index.html`
-- `cecilia.htm`
-- `organ.htm`
-- `services.htm`
-- `contact.htm`
-- `keyboards.htm`
-- `midi-modules.htm`
-- `about.htm`
+Each language has its own folder. The root `index.html` is a copy of the Czech homepage, and the old flat `.htm` URLs are generated as redirect stubs.
 
-### Czech (with `-cz` suffix)
-- `index-cz.html`
-- `cecilia-cz.htm`
-- `organ-cz.htm`
-- `services-cz.htm`
-- `contact-cz.htm`
-- `keyboards-cz.htm`
-- `midi-modules-cz.htm`
-- `about-cz.htm`
+### Czech (`cs/`)
+- `cs/index.html` (also copied to root `index.html`)
+- `cs/cecilia.html`
+- `cs/organ.html`
+- `cs/services.html`
+- `cs/contact.html`
+- `cs/keyboards.html`
+- `cs/midi-modules.html`
+- `cs/tabula-magna.html`
+- `cs/about.html`
+
+### English (`en/`)
+- `en/index.html`
+- `en/cecilia.html`
+- `en/organ.html`
+- `en/services.html`
+- `en/contact.html`
+- `en/keyboards.html`
+- `en/midi-modules.html`
+- `en/tabula-magna.html`
+- `en/about.html`
+
+### German (`de/`)
+- `de/index.html`
+- `de/cecilia.html`
+- `de/organ.html`
+- `de/services.html`
+- `de/contact.html`
+- `de/keyboards.html`
+- `de/midi-modules.html`
+- `de/tabula-magna.html`
+- `de/about.html`
+
+### Dutch (`nl/`)
+- `nl/index.html`
+- `nl/cecilia.html`
+- `nl/organ.html`
+- `nl/services.html`
+- `nl/contact.html`
+- `nl/keyboards.html`
+- `nl/midi-modules.html`
+- `nl/tabula-magna.html`
+- `nl/about.html`
+
+### Italian (`it/`)
+- `it/index.html`
+- `it/cecilia.html`
+- `it/organ.html`
+- `it/services.html`
+- `it/contact.html`
+- `it/keyboards.html`
+- `it/midi-modules.html`
+- `it/tabula-magna.html`
+- `it/about.html`
+
+### Polish (`pl/`)
+- `pl/index.html`
+- `pl/cecilia.html`
+- `pl/organ.html`
+- `pl/services.html`
+- `pl/contact.html`
+- `pl/keyboards.html`
+- `pl/midi-modules.html`
+- `pl/tabula-magna.html`
+- `pl/about.html`
